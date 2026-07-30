@@ -1,0 +1,61 @@
+{
+  "id": "30cdffec81b1d51a6f7db7d74c64de7a",
+  "name": "07-06 Riunione settimanale: avanzamento pratiche immobiliari, rogitabilità, mutui e piano marketing",
+  "start_at": "2026-07-06T06:54:32",
+  "created_at": "2026-07-30T16:04:26",
+  "_transcript_parziale": "primi 60 utterance su 281 (blocco transaction_polish); summary completo",
+  "source_list": [
+    {
+      "data_type": "transaction",
+      "data_content": [
+        {"speaker": "Speaker 1", "content": "Quindi riunione di lunedì 6 luglio. Settimana scorsa cosa abbiamo combinato? Vediamo un attimo."},
+        {"speaker": "Speaker 1", "content": "Compravendita, cosa abbiamo fatto? Abbiamo fatto Fabio Eroldi, Loris Palmi."},
+        {"speaker": "Speaker 4", "content": "Il Panzeri essendo stamattina, cosa devo fare? Venerdì la segretaria che gli faceva tornare tutto sulla scrivania, lui mi ha detto che lo firmava venerdì, un quarto d'ora devo avere tutto. Sono passati tre giorni, veramente scandaloso comunque."},
+        {"speaker": "Speaker 1", "content": "Avete fatto e poi ho preso l'incarico di Ciapponi Franco negozio e l'incarico di."},
+        {"speaker": "Speaker 2", "content": "Comploi Karin."},
+        {"speaker": "Speaker 1", "content": "Comploi Karin Milano."},
+        {"speaker": "Speaker 2", "content": "Ambrogini sarebbe il referente."},
+        {"speaker": "Speaker 1", "content": "E poi dovrebbe arrivarci, però non è arrivato quello della Lupi."},
+        {"speaker": "Speaker 3", "content": "Vabbè, poi ci arriverò sta settimana zio Pondo."},
+        {"speaker": "Speaker 4", "content": "Per i miei va bene. Io ho preso la proposta di Dell'Orto Miranda, che ha già accettato. Tu non l'hai avvisata, però la Veronica? La chiamo io. Non avevo il numero, neanche a farlo apposta. Zarbo Veronica."},
+        {"speaker": "Speaker 4", "content": "Dell'Orto Miranda, Zarbo Veronica. Ha già accettato la Miranda. Miranda siamo in vendita da 5 anni."},
+        {"speaker": "Speaker 4", "content": "Ok, invece di incarico ho preso Flavia Grimoldi Campodolcino."},
+        {"speaker": "Speaker 1", "content": "Hai già fatto le foto Greg?"},
+        {"speaker": "Speaker 4", "content": "Vero Sam? No, perché ho recuperato io le chiavi, sono queste qui. Poi dopo Sam ti spiego perché queste qua sono solo le chiavi dell'appartamento. Poi dovevano arrivare quelle del box. Poi loro non ce l'avevano, allora usiamo quelle del Guanella, che abbiamo lì. Ok, dopo ci mancano le chiavi del box, che sto venendo a recuperarle."},
+        {"speaker": "Speaker 1", "content": "Ok Sam, ma il Greg hai già dato l'input per l'incarico, quello di Ciapponi, fare le foto? Sì, ok, tutto in check. Ok, te l'ha detto quando va? No, me lo dovrebbe dire oggi. Ok, deve consegnarmi un sacco di roba. Ok, cos'è che ti devo consegnare? Video, tutti i video."},
+        {"speaker": "Speaker 5", "content": "Eroldi è arrivato. Ho dato un'occhiata stamattina, però mi deve funzionare, perché l'annuncio è già pronto, mancano solo i video. Fatto come mi hai detto tu. L'annuncio è già pronto, mancano solo i video, me lo avevi chiesto."},
+        {"speaker": "Speaker 1", "content": "La planimetria l'hai fatta? Ce l'avevamo già. Sì, ma ti ricordi che ti avevo detto? Mancano solo i media."},
+        {"speaker": "Speaker 5", "content": "Devo dire tutti i media. Devo mettere a posto la planimetria."},
+        {"speaker": "Speaker 1", "content": "Ma la planimetria l'hai rifatta? Sai che ti avevo detto di farla bene con GPT? No, ci provo. Ok, ti avevo chiesto di fare quella lì perché su Milano sono tutti molto più attenti a queste cose qua."},
+        {"speaker": "Speaker 1", "content": "No, ma i media mancano solo i video, no? Le foto ce le hai già caricate? Non che abbia visto. Guarda un po'."},
+        {"speaker": "Speaker 1", "content": "Sì, ma ci aveva detto il giorno in cui siamo arrivati, nel pomeriggio, vi mando le foto. Ti ricordi? Per fare la storia?"},
+        {"speaker": "Speaker 1", "content": "Di affitti Ale, noi cos'è che abbiamo a disposizione?"},
+        {"speaker": "Speaker 1", "content": "A che veniva niente? Tutto affittato?"},
+        {"speaker": "Speaker 4", "content": "Anche perché serve un trilocale barra bilocale abbastanza comodo per il Minas del Franco, la Vittoria. Stanno insieme? Sì."},
+        {"speaker": "Speaker 4", "content": "E così lascia quello del Franco, lei lascia l'altro."},
+        {"speaker": "Speaker 1", "content": "Affittiamo quello della Ludmilla. Dobbiamo mettere fuori e organizzare le foto con quella che ha le chiavi di Passarella."},
+        {"speaker": "Speaker 1", "content": "Poi oggi impostiamo, andrò a fare il Reel. Iniziamo a fare gli annunci."},
+        {"speaker": "Speaker 1", "content": "Fausto Piazzi con la Gordona."},
+        {"speaker": "Speaker 2", "content": "Quello sopra il bar."},
+        {"speaker": "Speaker 1", "content": "Lì potresti farci giù due rendering, Gloria. Il DWG ce l'abbiamo, ce l'avevano mandato i DWG."},
+        {"speaker": "Speaker 2", "content": "Abbiamo qualcosa da mettere per l'annuncio. Sarebbe vincente."},
+        {"speaker": "Speaker 1", "content": "Vincente. Perché ce l'ha mandato tutto il geometra, Luca Scaramella."},
+        {"speaker": "Speaker 1", "content": "Questo poi robe da gestire urgenti stiamo gestendo che cosa? Broggini come hai messo?"},
+        {"speaker": "Speaker 6", "content": "Mi mancano le firme delle sorelle e io ho finito. Dovrebbe mandarmele."},
+        {"speaker": "Speaker 1", "content": "Lì che tempistiche ci sono una volta che lo mandi?"},
+        {"speaker": "Speaker 6", "content": "Una volta che lo mando il tecnico comunale mi deve dire quant'è la sanzione e basta, paga la sanzione, la pratica è finita. Ok. Poi c'è Lisa e Stefani che anche lì."},
+        {"speaker": "Speaker 6", "content": "Firma e paga. Devo avere il DURC e la camerale di Davide Bianchi."},
+        {"speaker": "Speaker 1", "content": "Che hai chiesto la mail ho visto."},
+        {"speaker": "Speaker 6", "content": "Sì, e poi anche lì è finita. Il resto è già caricato, ok. E basta, poi non c'è da fare la chiusura lavori e la nuova agibilità quando finiscono i lavori. Con loro ho praticamente fatto tutto."},
+        {"speaker": "Speaker 1", "content": "La nostra Proserpio. Tu l'avevi già chiesta? Sì. Gli ho mandato un messaggio."},
+        {"speaker": "Speaker 1", "content": "Quando mi hai scritto te Samuele, ti ho mandato un messaggio alla Proserpio."}
+      ]
+    }
+  ],
+  "note_list": [
+    {
+      "data_type": "auto_sum_note",
+      "data_content": "## Informazioni riunione\nData: 2026-07-06 08:54:32\n## Note della riunione\n### Aggiornamenti su Incarichi e Compravendite\n- Incarichi/compravendite menzionati: Fabio Eroldi, Loris Palmi, Ciapponi Franco (negozio), Comploi Karin (Milano), Lupi, \"zio Pondo\", Spisni e Attilio, Brevari di Maria Teresa.\n- Dell'Orto Miranda: Proposta accettata; da avvisare Veronica Zarbo. Si discute di sollecitare le procure per anticipare il rogito. Miranda deve anche separare la corrente della cantina che terrà per sé.\n- De Stefani: fare dei calcoli sulla situazione finanziaria. Si deve verificare la questione \"salva casa\" a seguito della rimozione di un muro portante, valutare la sanatoria e la compatibilità con il mutuo.\n- Nuovo incarico: Flavia Grimoldi (Campodolcino).\n- Panzeri/Belotti: Si registrano ritardi nella firma e consegna dei documenti.\n- Broggini: Mancano le firme delle sorelle per chiudere la pratica, a cui seguirà una sanzione da definire dal tecnico comunale. L'annuncio è in attesa delle foto finali da Greg. È stato pubblicato un reel da sponsorizzare.\n- Lisa e Stefani: Dopo firma e pagamento, si attendono DURC e visura camerale di Davide Bianchi per procedere con la chiusura lavori e la nuova agibilità.\n- Cetrini (box): Ferrari richiede una relazione tecnica (Pighetti) su una non conformità non sanabile. Previsto un incontro con il responsabile dell'ufficio tecnico per giovedì.\n- Pratiche \"in bolla\" (rogitabili): Carla Finistauri, Carones, Barberi, Maurizio.\n- Pratiche in attesa di delibera mutuo: Franca Garavaglia e Giulia Mafazzini Magno.\n- Pezzuolo Federica: Non procede con il mutuo; sono necessari contatti per operare su Monza.\n- Massi Daniela: Atto fissato, sanatoria eseguita.\n- Eroldi (Milano): Annuncio quasi pronto. Mancano video/foto e la planimetria deve essere rifatta bene. DWG disponibili per rendering (Fausto Piazzi/Gordona, geometra Luca Scaramella).\n- Pessina: Rilevate difformità urbanistiche. Si valuta di sanarle tramite una dichiarazione in Comune a Chiavenna.\n### Affitti, Gestione Immobili e Marketing\n- Disponibilità affitti: \"Tutto affittato\". Richieste per un trilocale/bilocale.\n- Affitto \"Ludmilla\": Da mettere in pubblicità, organizzando foto (chiavi in Passarella) e pianificando Reel e annunci.\n- Griante: Prezzi alti \"da lago\". Si valuta l'invio di una controproposta su un altro immobile.\n- Contatto Campo Mezzola: gestito un contatto per una proprietà già in vendita con Tecnocasa.\n- Coordinamento media: Consegna dei video e verifica delle foto promesse per gli annunci.\n### Campodolcino: Frazionamento e Vendita Doppia\n- Cliente \"Roby\": Interessato al piano terra. Vuole dividere il giardino e valutare un posto auto esterno, lasciando il box all'altro acquirente.\n- Criticità: Necessario accordo con l'occupante del piano superiore per presentare due proposte concordanti.\n- Visita programmata con clienti che preferiscono una soluzione semi-indipendente.\n### Altri Dossier e Attività Operative\n- Allenamento commerciale: Pianificare un'ora settimanale.\n- Movimento POS di 199,99€ (03 luglio) per valutazione immobile a San Giacomo, da fatturare.\n- Appuntamento: Martedì con Agostino Pedroncelli (San Giacomo).\n## Prossime disposizioni\n- [ ] Avvisare Veronica Zarbo sull'accettazione della proposta di Dell'Orto Miranda.\n- [ ] Sollecitare le procure per la pratica di Dell'Orto Miranda.\n- [ ] Far preparare la dichiarazione per il Comune di Chiavenna per la pratica Pessina.\n- [ ] Sponsorizzare il reel di Broggini.\n- [ ] Sollecitare firme mancanti per pratica Broggini (sorelle).\n- [ ] Recuperare e consegnare chiavi del box per Flavia Grimoldi (Campodolcino).\n- [ ] Rifare planimetria per Eroldi (Milano) e integrare media mancanti (video/foto).\n- [ ] Preparare rendering per Fausto Piazzi (Gordona) usando DWG di Luca Scaramella.\n- [ ] Ottenere DURC e visura camerale di Davide Bianchi per la pratica Lisa e Stefani.\n- [ ] Fare i calcoli per la situazione finanziaria di De Stefani e valutare la sanatoria \"salva casa\".\n- [ ] Coordinare relazione tecnica Pighetti per box Cetrini e incontro con ufficio tecnico (giovedì).\n- [ ] Fornire contatti per pratica Pezzuolo Federica (operare su Monza).\n- [ ] Organizzare foto e pubblicazione annuncio per affitto \"Ludmilla\"; pianificare Reel.\n- [ ] Definire controproposta su immobile a Griante.\n- [ ] Pianificare ora di allenamento commerciale settimanale.\n- [ ] Verificare stato pratiche in attesa di delibere: Panzeri/Belotti, Franca Garavaglia, Giulia Mafazzini Magno.\n- [ ] Consegnare tutti i video richiesti e verificare foto promesse per gli annunci."
+    }
+  ]
+}
