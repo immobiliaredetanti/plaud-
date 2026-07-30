@@ -3,11 +3,21 @@
 
 import { supabase, supabaseConfigured } from './supabaseClient.js'
 import { demoRecordings } from './demoData.js'
+import realeRecordings from '../data/plaudReal.json'
 import { elaboraTutte } from '../logic/pipeline.js'
+
+// Registrazioni reali importate da Plaud (via MCP) e incluse nel bundle: nessun
+// backend richiesto. Il file src/data/plaudReal.json viene popolato dal sync.
+const hasReale = Array.isArray(realeRecordings) && realeRecordings.length > 0
 
 const forced = import.meta.env.VITE_DATA_SOURCE
 export const MODE =
-  forced === 'demo' ? 'demo' : forced === 'supabase' ? 'supabase' : supabaseConfigured ? 'supabase' : 'demo'
+  forced === 'demo' ? 'demo'
+    : forced === 'supabase' ? 'supabase'
+    : forced === 'reale' ? 'reale'
+    : supabaseConfigured ? 'supabase'
+    : hasReale ? 'reale'
+    : 'demo'
 
 /**
  * Carica tutte le registrazioni grezze.
@@ -32,6 +42,7 @@ export async function caricaRegistrazioni() {
       transcript: r.transcript || '',
     }))
   }
+  if (MODE === 'reale') return realeRecordings
   return demoRecordings
 }
 
