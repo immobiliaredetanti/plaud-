@@ -81,8 +81,10 @@ mantenendo l'output). La UI non cambia.
 
 - [x] Architettura web app (React + Vite + Supabase), deploy Vercel/Netlify
 - [x] Storage: schema Supabase pronto (`supabase/schema.sql`)
-- [ ] **Connessione Plaud**: importare le registrazioni reali nella tabella
-  `recordings` (webhook Plaud o job di sync → inserisce id/data/transcript/summary/speakers).
+- [~] **Connessione Plaud**: mapper (`src/lib/plaudMapper.js`) e importer
+  (`scripts/importToSupabase.mjs`, `npm run import:plaud`) pronti. Manca solo
+  collegare il connettore MCP Plaud su claude.ai e abilitarlo in chat →
+  vedi **[docs/plaud-sync.md](docs/plaud-sync.md)**.
 - [ ] **Connessione Gmail**: inviare davvero le mail di riepilogo riunione
   (oggi l'app le *genera* e le rende copiabili; l'invio va collegato a Gmail/API).
 - [ ] **Elaborazione server-side (opzionale)**: spostare la pipeline in una edge
