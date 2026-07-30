@@ -12,13 +12,40 @@ function estraiBudget(testo) {
 
 const SEG = {
   mutuoApprovato: ['mutuo gia approvato', 'pre-approvato', 'preapprovato', 'delibera del mutuo', 'mutuo deliberato'],
-  mutuoNecessario: ['mi serve il mutuo', 'devo chiedere il mutuo', 'dipende dal mutuo', 'accendere un mutuo'],
-  liquidita: ['pago in contanti', 'ho la liquidita', 'senza mutuo', 'disponibilita immediata', 'ho i soldi'],
+  mutuoNecessario: ['mi serve il mutuo', 'devo chiedere il mutuo', 'dipende dal mutuo', 'accendere un mutuo',
+    'farei un mutuo', 'faccio un mutuo', 'un mutuo di', 'mi pago il mutuo', 'chiedere un mutuo', 'con il mutuo'],
+  liquidita: ['pago in contanti', 'ho la liquidita', 'senza mutuo', 'disponibilita immediata', 'ho i soldi',
+    'soldino da parte', 'qualche soldino', 'ho una base di', 'ho dei risparmi', 'risparmi da parte', 'ho da parte'],
+  garante: ['garante', 'fa da garante', 'intestato a', 'cointestato'],
   decideSolo: ['decido io', 'sono io che decido', 'da solo', 'da sola'],
   decideCoppia: ['con mia moglie', 'con mio marito', 'ne parlo con mia', 'decidiamo insieme', 'con il mio compagno', 'con la mia compagna'],
-  decideFamiglia: ['con la famiglia', 'con i miei', 'ne parlo con i figli', 'con i genitori'],
-  urgenza: ['ho fretta', 'entro pochi mesi', 'il prima possibile', 'devo trasferirmi', 'urgente', 'a breve'],
+  decideFamiglia: ['con la famiglia', 'con i miei', 'ne parlo con i figli', 'con i genitori',
+    'con mia figlia', 'con mio figlio', 'con la figlia', 'con il figlio', 'intestato a mia figlia', 'decide con'],
+  urgenza: ['ho fretta', 'entro pochi mesi', 'il prima possibile', 'devo trasferirmi', 'urgente', 'a breve', 'stop affitto', 'aumentato l affitto'],
   zona: ['zona', 'quartiere', 'vicino a', 'preferirei in', 'cerco in'],
+}
+
+// Estrae il nome del cliente da: riga "Cliente: X" della nota Plaud, titolo
+// della registrazione (ripulito da parole chiave/date), o partecipante non agente.
+function estraiCliente(rec, partecipanti) {
+  const note = rec.summary || ''
+  const mNota = note.match(/cliente\s*:\s*([A-ZÀ-Ú][\wà-ù'’]+(?:\s+[A-ZÀ-Ú][\wà-ù'’]+){0,2})/i)
+  if (mNota) return mNota[1].trim()
+
+  const titolo = rec.titolo || ''
+  if (titolo && !/^\d{4}-\d{2}-\d{2}/.test(titolo)) {
+    const pulito = titolo
+      .replace(/\b(profilazione|acquisizione|vendita|visita|prequalifica|incarico|si\s+incarico)\b/gi, '')
+      .replace(/\d{1,4}[-:/. ]?\d{0,2}[-:/. ]?\d{0,4}(\s+\d{1,2}:\d{2}(:\d{2})?)?/g, '')
+      .replace(/[.\-·]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+    const parole = pulito.split(' ').filter((w) => /^[A-Za-zÀ-ù'’]{2,}$/.test(w))
+    if (parole.length) return parole.slice(0, 3).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+  }
+
+  const nonAgente = partecipanti.find((p) => /sig/i.test(p)) || partecipanti[0]
+  return nonAgente || 'Cliente'
 }
 
 /**
@@ -33,6 +60,7 @@ export function profila(rec = {}, partecipanti = []) {
   const mutuoApprovato = countHits(norm, SEG.mutuoApprovato).hits > 0
   const mutuoNecessario = countHits(norm, SEG.mutuoNecessario).hits > 0
   const liquidita = countHits(norm, SEG.liquidita).hits > 0
+  const garante = countHits(norm, SEG.garante).hits > 0
   const urgenza = countHits(norm, SEG.urgenza).hits > 0
 
   let potere_decisionale = 'non chiaro'
@@ -43,18 +71,21 @@ export function profila(rec = {}, partecipanti = []) {
   const potere_economico = [
     budget ? `Budget indicato: ${budget}` : 'Budget non dichiarato',
     mutuoApprovato ? 'mutuo già pre-approvato' : null,
-    liquidita ? 'dispone di liquidità propria' : null,
+    liquidita ? 'dispone di liquidità/risparmi propri' : null,
+    garante ? 'con garante / intestazione a terzi' : null,
   ].filter(Boolean).join(', ')
 
   const finanziabilita = mutuoApprovato
     ? 'Alta – mutuo già deliberato/pre-approvato'
-    : liquidita
+    : liquidita && !mutuoNecessario
       ? 'Alta – acquisto in liquidità'
-      : mutuoNecessario
-        ? 'Da verificare – acquisto subordinato all\'ottenimento del mutuo'
-        : 'Non emersa chiaramente'
+      : liquidita && mutuoNecessario
+        ? 'Media – parte in liquidità/risparmi + mutuo da ottenere' + (garante ? ' (con garante)' : '')
+        : mutuoNecessario
+          ? 'Da verificare – acquisto subordinato all\'ottenimento del mutuo' + (garante ? ' (con garante)' : '')
+          : 'Non emersa chiaramente'
 
-  const cliente = rec.cliente || (partecipanti.find((p) => /sig/i.test(p))) || partecipanti[0] || 'Cliente'
+  const cliente = rec.cliente || estraiCliente(rec, partecipanti)
 
   const scheda = {
     recording_id: rec.recording_id || rec.id,
