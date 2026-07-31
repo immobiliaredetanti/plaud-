@@ -170,12 +170,39 @@ export function riconosciAgente(rec = {}) {
   if (rec.agente && AGENTI.includes(rec.agente)) {
     return { agente: rec.agente, agente_confidenza: 'alta' }
   }
-  // 3) Nome pronunciato nel testo.
-  const norm = normalize([rec.summary, rec.transcript].filter(Boolean).join(' '))
-  const citati = AGENTI.filter((a) => norm.includes(normalize(a)))
-  if (citati.length === 1) return { agente: citati[0], agente_confidenza: 'media' }
-  if (citati.length > 1) return { agente: citati[0], agente_confidenza: 'bassa' }
-  return { agente: null, agente_confidenza: 'bassa' }
+  // 3) Nome nel titolo: spesso l'agente si scrive nel nome della registrazione
+  //    ("Acquisizione MARIA ED EDOARDO A NUOVA OLONIO"). Vale più del testo,
+  //    dove i nomi compaiono anche solo perché citati di sfuggita.
+  const normTitolo = normalize(rec.titolo || '')
+  const nelTitolo = AGENTI.filter((a) => normTitolo.includes(normalize(a)))
+  if (nelTitolo.length === 1) return { agente: nelTitolo[0], agente_confidenza: 'alta' }
+
+  // 4) Nome pronunciato nel testo: conta le occorrenze invece della semplice
+  //    presenza. In un appuntamento l'agente che lo conduce viene nominato
+  //    molte più volte dei colleghi citati di passaggio, quindi il più
+  //    frequente è quasi sempre quello giusto.
+  const norm = normalize([rec.titolo, rec.summary, rec.transcript].filter(Boolean).join(' '))
+  const conteggi = AGENTI
+    .map((a) => ({ agente: a, n: contaOccorrenze(norm, normalize(a)) }))
+    .filter((c) => c.n > 0)
+    .sort((a, b) => b.n - a.n)
+
+  if (conteggi.length === 0) return { agente: null, agente_confidenza: 'bassa' }
+  if (conteggi.length === 1) return { agente: conteggi[0].agente, agente_confidenza: 'media' }
+
+  // Se più agenti compaiono, serve un vincitore netto (almeno il doppio del
+  // secondo) per potersi fidare: altrimenti erano davvero in due.
+  const [primo, secondo] = conteggi
+  if (nelTitolo.length > 1) return { agente: primo.agente, agente_confidenza: 'bassa' }
+  if (primo.n >= secondo.n * 2) return { agente: primo.agente, agente_confidenza: 'media' }
+  return { agente: primo.agente, agente_confidenza: 'bassa' }
+}
+
+// Quante volte una parola compare nel testo normalizzato (confine di parola).
+function contaOccorrenze(norm, parola) {
+  if (!parola) return 0
+  const re = new RegExp(`\\b${parola.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'g')
+  return (norm.match(re) || []).length
 }
 
 // --- Riconoscimento esito ---

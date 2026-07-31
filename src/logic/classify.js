@@ -37,6 +37,42 @@ const SEGNALI = {
   ],
 }
 
+// Etichette che l'agente (o Plaud) mette nel titolo della registrazione:
+// "Acquisizione Tremari…", "07-16 Prequalifica: Nadia…", "07-27 Riunione
+// settimanale…". È il segnale più affidabile che abbiamo, perché è scritto da
+// una persona che sapeva di cosa si trattava.
+const SEGNALI_TITOLO = {
+  acquisizione: ['acquisizione', 'incarico', 'sopralluogo', 'valutazione', 'mandato'],
+  vendita: ['vendita', 'proposta', 'visita', 'trattativa', 'controproposta'],
+  profilazione: ['profilazione', 'prequalifica', 'consultation', 'consultazione', 'consulenza'],
+  riunione_team: ['riunione', 'meeting', 'panoramica', 'formazione', 'allineamento', 'briefing'],
+  nota: ['nota', 'promemoria', 'appunto'],
+}
+
+/**
+ * Categoria suggerita dal titolo: vince l'etichetta che compare per PRIMA.
+ * I titoli sono composti come "<categoria> <soggetto> <descrizione>", e la
+ * descrizione cita spesso altre categorie ("Acquisizione … Messa in Vendita"):
+ * prendere la prima evita di farsi confondere dalla coda del titolo.
+ * @returns {string|null}
+ */
+export function categoriaDaTitolo(titolo = '') {
+  const norm = normalize(titolo)
+  if (!norm) return null
+  let vincente = null
+  let minIdx = Infinity
+  for (const [cat, parole] of Object.entries(SEGNALI_TITOLO)) {
+    for (const p of parole) {
+      const i = norm.indexOf(p)
+      if (i !== -1 && i < minIdx) {
+        minIdx = i
+        vincente = cat
+      }
+    }
+  }
+  return vincente
+}
+
 // Conta quanti nomi del team compaiono nel testo (segnale forte di riunione).
 function contaNomiTeam(normText) {
   return TEAM.filter((nome) => normText.includes(normalize(nome))).length
@@ -78,9 +114,23 @@ export function classify(rec = {}) {
     punteggi.nota += 3
   }
 
+  // L'etichetta nel titolo pesa più di qualsiasi segnale testuale: il lessico
+  // immobiliare è quasi identico tra le categorie (una riunione parla di
+  // incarichi e proposte, una profilazione descrive l'immobile in vendita),
+  // quindi da solo il corpo del testo sbaglia spesso categoria.
+  const catTitolo = categoriaDaTitolo(rec.titolo)
+  if (catTitolo) punteggi[catTitolo] += 4
+
   // Vendita vs acquisizione: la parola "proposta/trattativa" pesa verso vendita,
   // "mandato/sopralluogo" verso acquisizione (già nei segnali, qui solo tie-break).
-  const ordine = Object.entries(punteggi).sort((a, b) => b[1] - a[1])
+  // A parità di punteggio vince la categoria del titolo: senza questo tie-break
+  // decideva l'ordine di dichiarazione delle chiavi, cioè il caso.
+  const ordine = Object.entries(punteggi).sort((a, b) => {
+    if (b[1] !== a[1]) return b[1] - a[1]
+    if (a[0] === catTitolo) return -1
+    if (b[0] === catTitolo) return 1
+    return 0
+  })
   let [categoria, top] = ordine[0]
   const second = ordine[1] ? ordine[1][1] : 0
 
@@ -102,6 +152,19 @@ export function classify(rec = {}) {
   else if (top >= 2 && distacco >= 1) confidenza = 'media'
   else confidenza = 'bassa'
 
+  // Titolo e corpo d'accordo → alziamo la confidenza; in disaccordo la
+  // abbassiamo, perché uno dei due segnali sta sbagliando.
+  if (catTitolo) {
+    if (categoria === catTitolo && confidenza === 'bassa') confidenza = 'media'
+    else if (categoria !== catTitolo && confidenza === 'alta') confidenza = 'media'
+  }
+
+  // Senza trascrizione abbiamo solo il summary, che descrive l'incontro invece
+  // di riportarlo: non basta per un'analisi automatica (il semaforo dei 12
+  // passaggi cerca frasi realmente pronunciate). Mai confidenza alta.
+  const paroleTrascrizione = wordCount(rec.transcript || '')
+  if (paroleTrascrizione === 0 && confidenza === 'alta') confidenza = 'media'
+
   return {
     categoria,
     confidenza,
@@ -119,10 +182,19 @@ export function estraiPartecipanti(testo = '', rec = {}) {
     if (norm.includes(normalize(nome))) set.add(nome)
   }
   // Pattern "Sig. Rossi", "Signora Bianchi", "Sig.ra Verdi".
-  const re = /\b(sig(?:\.|nor[ae]?)?\.?\s+[A-ZÀ-Ú][a-zà-ù]+)/g
+  //
+  // Due forme separate, di proposito: nell'abbreviazione il punto fa parte del
+  // titolo ("Sig. Rossi"), nella parola intera un punto subito dopo chiude la
+  // frase e quello che segue NON è un cognome. Ammettere il punto in entrambi i
+  // casi faceva leggere "…affittata, signora. Cari saluti" come "signora Cari".
+  // Niente flag `i`: il cognome DEVE iniziare per maiuscola, altrimenti
+  // "…alla signora non interessa" diventa il partecipante "signora non".
+  const re = /\b(?:([Ss]ig\.(?:ra)?|[Ss]igg\.)\s*([A-ZÀ-Ú][a-zà-ù']+)|([Ss]ignor[ae]?)\s+([A-ZÀ-Ú][a-zà-ù']+))/g
   let m
   while ((m = re.exec(testo)) !== null) {
-    set.add(m[1].replace(/\s+/g, ' ').trim())
+    const titolo = m[1] || m[3]
+    const cognome = m[2] || m[4]
+    set.add(`${titolo} ${cognome}`.replace(/\s+/g, ' ').trim())
   }
   // Speaker espliciti dal diarization di Plaud, se etichettati con nomi.
   if (Array.isArray(rec.speakers)) {

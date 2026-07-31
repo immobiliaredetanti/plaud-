@@ -51,7 +51,7 @@ export default function App() {
         ))}
         <div className="sidebar-foot">
           Immobiliare De Tanti
-          <div className="mode-pill">{MODE === 'supabase' ? 'SUPABASE' : 'DEMO'}</div>
+          <div className="mode-pill">{MODE.toUpperCase()}</div>
         </div>
       </aside>
 

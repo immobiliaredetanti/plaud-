@@ -34,33 +34,99 @@ function haMarker(norm, markers) {
   return markers.some((m) => norm.includes(m))
 }
 
+// Le trascrizioni Plaud sono prefissate con lo speaker ("Speaker 2: ...").
+// Nel testo di un to-do il prefisso è rumore.
+function togliSpeaker(frase = '') {
+  return frase.replace(/^\s*Speaker\s*\d+\s*:\s*/i, '').trim()
+}
+
+// --- To-do dalle note Plaud ---
+//
+// Le note AI di Plaud contengono già una lista di azioni curata, sotto
+// intestazioni tipo "Prossime disposizioni", "Action Items" o "To-Do List",
+// scritta come checkbox markdown. È molto più affidabile di qualsiasi euristica
+// sul parlato: la usiamo quando c'è, e tornaamo all'euristica solo se manca.
+const RE_CHECKBOX = /^\s*[-*]\s*\[\s*\]\s*(.+?)\s*$/
+// Intestazione con il proprietario delle azioni che seguono: "**@Sara**", "@Agenzia".
+const RE_OWNER = /^\s*\*{0,2}@([A-Za-zÀ-ù][\wÀ-ù' ]{0,40}?)\*{0,2}\s*$/
+
+// Scadenza in coda alla riga, come la scrive Plaud: "… - [Entro il 7 agosto]".
+function staccaScadenza(testo) {
+  const m = testo.match(/\s*[-–—]\s*\[([^\]]+)\]\s*$/)
+  if (!m) return { cosa: testo, scadenza: null }
+  const val = m[1].trim()
+  const vuota = /^(tbd|n\/?d|da definire)$/i.test(val)
+  return { cosa: testo.slice(0, m.index).trim(), scadenza: vuota ? null : val }
+}
+
+export function todoDaNote(summary = '') {
+  if (!summary) return []
+  const out = []
+  let owner = null
+  for (const riga of String(summary).split('\n')) {
+    const mOwner = riga.match(RE_OWNER)
+    if (mOwner) {
+      owner = mOwner[1].trim()
+      continue
+    }
+    // Un'intestazione di sezione azzera il proprietario corrente.
+    if (/^\s*#{1,6}\s/.test(riga)) {
+      owner = null
+      continue
+    }
+    const mBox = riga.match(RE_CHECKBOX)
+    if (!mBox) continue
+
+    const { cosa, scadenza } = staccaScadenza(mBox[1])
+    if (!cosa) continue
+    // Il responsabile: prima il nome del team citato nell'azione, poi
+    // l'intestazione @Proprietario, altrimenti resta da assegnare.
+    const dalTesto = responsabileInFrase(cosa)
+    const dallOwner = owner && TEAM.find((n) => normalize(owner).includes(normalize(n)))
+    out.push({
+      cosa,
+      responsabile: dalTesto || dallOwner || owner || 'da assegnare',
+      scadenza: scadenza || scadenzaInFrase(cosa) || 'da definire',
+    })
+  }
+  return out
+}
+
 /**
  * Estrae la struttura di una riunione.
  * @returns oggetto conforme allo schema sezione 2.
  */
 export function estraiRiunione(rec = {}, partecipanti = []) {
-  // Le azioni/decisioni si estraggono dalla trascrizione (il summary è descrittivo).
   const testo = rec.transcript || rec.summary || ''
   const listaFrasi = frasi(testo)
 
   const argomenti = []
   const decisioni = []
-  const to_do = []
+  const todoParlato = []
 
   for (const f of listaFrasi) {
     const norm = normalize(f)
     if (haMarker(norm, MARK_TODO)) {
-      to_do.push({
-        cosa: f,
-        responsabile: responsabileInFrase(f) || 'da assegnare',
-        scadenza: scadenzaInFrase(f) || 'da definire',
-      })
+      const cosa = togliSpeaker(f)
+      if (cosa) {
+        todoParlato.push({
+          cosa,
+          responsabile: responsabileInFrase(f) || 'da assegnare',
+          scadenza: scadenzaInFrase(f) || 'da definire',
+        })
+      }
     } else if (haMarker(norm, MARK_DECISIONE)) {
-      decisioni.push(f)
+      decisioni.push(togliSpeaker(f))
     } else if (haMarker(norm, MARK_ARGOMENTO)) {
-      argomenti.push(f)
+      argomenti.push(togliSpeaker(f))
     }
   }
+
+  // La lista curata di Plaud vince sull'euristica sul parlato: quest'ultima
+  // raccoglie frasi di conversazione ("Bisogna aspettare il perito") che non
+  // sono azioni assegnabili.
+  const todoNote = todoDaNote(rec.summary)
+  const to_do = todoNote.length ? todoNote : todoParlato
 
   return {
     recording_id: rec.recording_id || rec.id,
